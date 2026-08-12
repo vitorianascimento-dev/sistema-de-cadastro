@@ -1,0 +1,381 @@
+:root{
+    --color-light: #ffffff;
+    --color-dark: #000000;
+    --color-primary: #7C5CFC;
+    --color-primary-dark: #4C32C7;
+    --color-primary-soft: #B9A6FF;
+    --color-navbar: rgba(11,11,15,.7);
+    --color-card: rgba(23,24,30,.6);
+    --color-card-solid: #17181E;
+    --color-border: rgba(255,255,255,.08);
+    --color-text: #9797A8;
+    --color-texto: #F3F2FA;
+    --color-button: #7C5CFC;
+    --color-fundo: #7C5CFC;
+
+    --background:
+        radial-gradient(circle at 15% 20%, #1c1140 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, #14183a 0%, transparent 50%),
+        linear-gradient(135deg,#0A0A10,#0B0B0F);
+
+    --shadow-glow:0 0 60px rgba(81,57,177,.9);
+}
+
+*{ 
+    margin:0; /* Remove a margem padrão */
+    padding:0; /* Remove o espaçamento interno padrão */
+    box-sizing:border-box; /* Inclui padding e borda no tamanho do elemento */
+    font-family:Arial, Helvetica, sans-serif; /* Define a fonte padrão */
+}
+
+body{ 
+    min-height:100vh; /* Altura mínima igual à tela inteira */
+    width:100%; /* Ocupa toda a largura */
+    background:var(--background); /* Define o fundo */
+    background-attachment:fixed; /* Mantém o fundo fixo */
+    overflow-x:hidden; /* Impede rolagem horizontal */
+    color:var(--color-texto); /* Define a cor do texto */
+    transition:.4s; /* Suaviza mudanças de estilo */
+}
+
+
+header{ 
+    position:fixed; /* Fixa no topo da tela */
+    top:0; /* Alinha no topo */
+    left:0; /* Alinha na esquerda */
+    width:100%; /* Ocupa toda a largura */
+    height:80px; /* Define a altura */
+    display:flex; /* Usa Flexbox */
+    align-items:center; /* Centraliza os itens verticalmente */
+    justify-content:space-between; /* Espaça os itens nas extremidades */
+    padding:0 80px; /* Espaçamento lateral */
+    background:var(--color-navbar); /* Cor de fundo */
+    backdrop-filter:blur(20px); /* Aplica efeito de desfoque */
+    border-bottom:1px solid var(--color-border); /* Adiciona borda inferior */
+    z-index:1000; /* Deixa o header acima dos outros elementos */
+}
+
+.logo{ 
+    display:flex; /* Usa Flexbox */
+    align-items:center; /* Centraliza os itens */
+    gap:10px; /* Espaço entre os elementos */
+}
+
+.logo-mark{ 
+    width:32px; /* Largura */
+    height:32px; /* Altura */
+    display:grid; /* Usa Grid */
+    place-items:center; /* Centraliza o conteúdo */
+    border-radius:10px; /* Arredonda os cantos */
+    background:linear-gradient(135deg,var(--color-primary),var(--color-primary-dark)); /* Gradiente */
+    color:#fff; /* Cor branca */
+    font-weight:bold; /* Texto em negrito */
+    box-shadow:0 4px 20px rgba(124,92,252,.5); /* Sombra */
+}
+
+.logo h2{ 
+    letter-spacing:2px; /* Espaçamento entre letras */
+}
+
+.container{ 
+    width:100%; /* Largura total */
+    min-height:100vh; /* Altura mínima da tela */
+    display:flex; /* Usa Flexbox */
+    align-items:center; /* Centraliza verticalmente */
+    justify-content:space-between; /* Espaça os elementos */
+    padding:120px 80px 50px; /* Espaçamento interno */
+    gap:60px; /* Espaço entre os elementos */
+}
+
+.hero{ 
+    width:50%; /* Ocupa metade da largura */
+}
+
+.eyebrow{
+    display:inline-flex; /* Flexível apenas no tamanho do conteúdo */
+    align-items:center; /* Centraliza verticalmente */
+    gap:10px; /* Espaço entre os itens */
+    background:rgba(124,92,252,.15); /* Fundo transparente */
+    color:var(--color-primary-soft); /* Cor do texto */
+    padding:10px 18px; /* Espaçamento interno */
+    border-radius:30px; /* Arredonda os cantos */
+    margin-bottom:25px; /* Espaço abaixo */
+}
+
+.hero h1{
+    font-size:54px; /* Tamanho da fonte */
+    line-height:1.1; /* Altura das linhas */
+}
+
+.hero p{ 
+    margin-top:20px; /* Espaço acima */
+    color:var(--color-text); /* Cor do texto */
+    font-size:18px; /* Tamanho da fonte */
+}
+
+
+#login-form{ /* Formulário */
+    width:420px; /* Largura */
+    display:flex; /* Usa Flexbox */
+    flex-direction:column; /* Organiza em coluna */
+    padding:36px; /* Espaçamento interno */
+    background:var(--color-card); /* Cor de fundo */
+    backdrop-filter:blur(20px); /* Desfoque */
+    border:1px solid var(--color-border); /* Borda */
+    border-radius:20px; /* Cantos arredondados */
+    box-shadow:var(--shadow-glow); /* Sombra */
+    flex-shrink:0; /* Impede diminuir de tamanho */
+}
+
+#login-header{ /* Cabeçalho do formulário */
+    display:flex; /* Usa Flexbox */
+    align-items:center; /* Centraliza verticalmente */
+    justify-content:space-between; /* Espaça os elementos */
+}
+
+#login-header h1{ /* Título do formulário */
+    font-size:34px; /* Tamanho da fonte */
+}
+
+
+.mode-toggle{ /* Botão para trocar entre tema claro e escuro */
+    width:45px; /* Largura do botão */
+    height:45px; /* Altura do botão */
+    border:none; /* Remove a borda padrão */
+    border-radius:50%; /* Deixa o botão redondo */
+    cursor:pointer; /* Mostra a mãozinha ao passar o mouse */
+    color: var(--color-primary-dark); /* Cor do ícone */
+    border: 2px solid var(--color-primary-dark);
+    background: transparent; /* Fundo transparente */
+}
+
+.form-subtitle{ 
+    margin-top:12px; /* Espaço acima */
+    color:var(--color-text); /* Cor do texto */
+}
+
+#inputs{ 
+
+    display:flex; /* Usa Flexbox */
+    flex-direction:column; /* Organiza os elementos em coluna */
+    gap:28px; /* Espaço entre os campos */
+    margin-top:40px; /* Espaço acima */
+}
+
+.input-field{ /* Caixa que envolve o input */
+    position:relative; /* Permite posicionar elementos internos */
+    display:flex; /* Usa Flexbox */
+    align-items:center; /* Centraliza os itens verticalmente */
+    background:rgba(255,255,255,.03); /* Fundo transparente */
+    border:1px solid var(--color-border); /* Adiciona borda */
+    border-radius:12px; /* Arredonda os cantos */
+    padding:15px 16px; /* Espaçamento interno */
+    transition:.3s; /* Suaviza as mudanças */
+}
+
+.input-field:focus-within{ /* Quando algum elemento interno recebe foco */
+    border-color:var(--color-primary); /* Muda a cor da borda */
+    box-shadow:0 0 0 3px rgba(124,92,252,.2); /* Adiciona brilho */
+}
+
+
+
+.input-field input{ /* Campo de digitação */
+    width:100%; /* Ocupa toda a largura disponível */
+    border:none; /* Remove a borda */
+    outline:none; /* Remove a borda azul ao focar */
+    background:transparent; /* Fundo transparente */
+    color:var(--color-texto); /* Cor do texto digitado */
+    font-size:15px; /* Tamanho da fonte */
+}
+
+.input-field input::placeholder{ /* Placeholder do input */
+    color:transparent; /* Esconde o placeholder */
+}
+
+.input-field label{ /* Texto que identifica o campo */
+
+    position:absolute; /* Permite posicionamento livre */
+    left:18px; /* Distância da esquerda */
+    top:50%; /* Centraliza verticalmente */
+    transform:translateY(-50%); /* Ajusta a centralização */
+    color:#8b8b99; /* Cor da label */
+    pointer-events:none; /* Impede clique na label */
+    transition:.2s; /* Suaviza as mudanças */
+}
+
+/* Esconde a label quando o usuário digita ou clica no campo */
+.input-field input:focus+label,
+.input-field input:not(:placeholder-shown)+label{
+    opacity:0; /* Torna a label invisível */
+}
+
+
+#icon1,
+#icon2{
+
+    cursor:pointer; /* Mostra a mãozinha */
+    color:#bfbfd3; /* Cor padrão */
+    transition:.3s; /* Suaviza a animação */
+}
+
+#icon1:hover,
+#icon2:hover{ 
+    color:var(--color-primary-soft); /* Muda a cor */
+}
+
+#btn{ 
+    margin-top:35px; /* Espaço acima */
+}
+
+#btn .botao{ /* Botão de login */
+    width:100%; /* Ocupa toda a largura */
+    border:none; /* Remove a borda */
+    border-radius:12px; /* Arredonda os cantos */
+    padding:15px; /* Espaçamento interno */
+    cursor:pointer; /* Mostra a mãozinha */
+    font-size:16px; /* Tamanho da fonte */
+    font-weight:600; /* Deixa o texto seminegrito */
+    color:#fff; /* Cor do texto */
+    background:linear-gradient(90deg,var(--color-primary),var(--color-primary-dark)); /* Fundo com gradiente */
+    display:flex; /* Usa Flexbox */
+    justify-content:center; /* Centraliza horizontalmente */
+    align-items:center; /* Centraliza verticalmente */
+    gap:10px; /* Espaço entre ícone e texto */
+    transition:.3s; /* Suaviza as animações */
+}
+
+#btn .botao:hover{ /* Quando passa o mouse sobre o botão */
+    transform:translateY(-2px); /* Move o botão um pouco para cima */
+    box-shadow:0 10px 25px rgba(124,92,252,.4); /* Adiciona uma sombra */
+}
+body.light{
+    --background: radial-gradient(circle at 15% 20%, #e9ecff 0%, transparent 45%),
+                  radial-gradient(circle at 85% 75%, #c8c4fa 0%, transparent 50%),
+                  linear-gradient(135deg, #f8f9ff, #c5c4f8);
+
+    --color-navbar: rgba(255, 255, 255, 85);
+    --color-card: rgba(255,255,255,.75);
+    --color-card-solid: #ffffff;
+
+    --color-border: rgba(0,0,0,.08);
+
+    --color-texto: #1d1d27;
+    --color-text: #5f6475;
+
+    --shadow-glow: 0 15px 40px rgba(124,92,252,.18);
+}
+
+body.light{
+    background: var(--background);
+    color: var(--color-texto);
+}
+
+body.light header{
+    background: var(--color-navbar);
+    border-bottom: 2px solid var(--color-border);
+}
+
+body.light .logo h2{
+    color: var(--color-texto);
+}
+
+body.light .logo-mark{
+    color: #fff;
+}
+
+body.light #login-form{
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-glow);
+}
+
+body.light .input-field{
+    background: rgba(0,0,0,.02);
+    border: 1px solid rgba(0,0,0,.10);
+}
+
+body.light .input-field:focus-within{
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(124,92,252,.15);
+}
+
+body.light .input-field input{
+    color: var(--color-texto);
+}
+
+body.light .input-field label{
+    color: #707070;
+}
+
+body.light #icon1,
+body.light #icon2{
+    color: #666;
+}
+
+body.light #icon1:hover,
+body.light #icon2:hover{
+    color: var(--color-primary);
+}
+
+body.light h1,
+body.light h2{
+    color: var(--color-texto);
+}
+
+body.light #btn .botao{
+    background: linear-gradient(
+        90deg,
+        var(--color-primary),
+        var(--color-primary-dark)
+    );
+    color: #fff;
+}
+
+body.light #btn .botao:hover{
+    background: linear-gradient(
+        90deg,
+        #6b4bee,
+        #43299e
+    );
+}
+
+@media (max-width: 786px){
+
+    header{
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .container{
+        flex-direction: column; 
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 120px 20px 40px;
+        gap: 40px;
+    }
+
+    .hero{
+        width: 100%;
+    }
+
+    #login-form{
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .hero h1{
+        font-size: 34px;
+    }
+
+    .hero p{
+        font-size: 16px;
+    }
+
+    #login-header h1{
+        font-size: 28px;
+    }
+}
